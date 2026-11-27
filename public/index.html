@@ -543,7 +543,9 @@ function state() {
   s.cyrs = +s.cyrsk; s.dyrs = +s.dyrsk; s.ym = +s.ymk;
   return s;
 }
-const pct = p => `${Math.round(p * 100)}%`;
+// above 95% the models are overconfident (held-out check: the riskiest tenth of dating couples were predicted 93%, 85% split), so cap the display
+const pct = p => p >= 0.955 ? "95%+" : `${Math.round(p * 100)}%`;
+const per100 = p => p >= 0.955 ? "more than 95 in 100 couples" : `about ${Math.round(p * 100)} in 100 couples`;
 const money = k => k === 0 ? "$0" : k >= 150 ? "$150k+" : `$${k}k`;
 // Other wedding decades: NSFG 2002-2023 first marriages, odds vs 1980s weddings for the same age, education,
 // race, family background and living together first: 1970s 1.14, 1990s 1.05, 2000s 0.98, 2010s 0.76.
@@ -660,8 +662,8 @@ function update() {
   const c = curve(s), key = avgKey(s), avg = long ? longAvg(s.ym, SPAN.B) : condAvg(DATA.average[key], already(s), SPAN[s.mode]);
   document.getElementById("r5").textContent = pct(c[h1]);
   document.getElementById("r10").textContent = pct(c[h2]);
-  document.getElementById("r5s").textContent = `about ${Math.round(c[h1] * 100)} in 100 couples`;
-  document.getElementById("r10s").textContent = `about ${Math.round(c[h2] * 100)} in 100 couples`;
+  document.getElementById("r5s").textContent = per100(c[h1]);
+  document.getElementById("r10s").textContent = per100(c[h2]);
   if (s.mode === "A") {
     const at = g => curve({ ...s, gen: g })[h2];
     document.getElementById("gen-hint").textContent = s.gen === "now"
