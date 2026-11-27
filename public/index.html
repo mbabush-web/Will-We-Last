@@ -264,7 +264,7 @@ header .eyebrow, header .lede, header .hint { color: var(--ink); }
         <div class="q" data-show="C"><div class="qlabel" id="preg-l">Will you or your partner be pregnant at the wedding?</div><div class="seg" id="preg"></div></div>
       </fieldset>
 
-      <fieldset data-show="A B">
+      <fieldset data-show="A B" id="sp-fs">
         <legend>Your spouse</legend>
         <div class="q"><div class="qlabel">Spouse's schooling</div><div class="seg" id="spedu"></div></div>
       </fieldset>
@@ -332,7 +332,7 @@ header .eyebrow, header .lede, header .hint { color: var(--ink); }
         </form>
       </div>
       <div class="card">
-        <h2 class="res">What would change your odds most</h2>
+        <h2 class="res" id="lev-h">What would change your odds most</h2>
         <p class="hint res" id="lev-intro"></p>
         <ul class="levers res" id="levers"></ul>
         <p class="hint" style="margin-top:.8em">Will We Last is free to use. If it helped, you can <a href="https://ko-fi.com/willwelast" target="_blank" rel="noopener">buy us a coffee</a>. Questions, ideas or something look off? Email <a href="mailto:hello@willwelast.app">hello@willwelast.app</a>.</p>
@@ -370,7 +370,7 @@ const OPTIONS = {
 };
 const DEFAULTS = { dyrsk: "1.5", ymk: "1.5", cyrsk: "0", gen: "now", sex: "f", edu: "3", order: "0", preg: "0", spedu: "ba", cohab: "1to3", prior: "0", bothpar: "1", race: "avg", together: "1", calibk: "A", qual: "exc", samesex: "0", region: "" };
 const LABELS = { qual: "Relationship", edu: "Your degree", order: "First marriage", preg: "Pregnant at the wedding", spedu: "Spouse's schooling", cohab: "Living together first", prior: "Earlier live-in partners", together: "Living together now" };
-const LEVER_KEYS = { A: ["edu", "order", "spedu", "cohab", "prior"], B: ["together"], C: ["edu", "prior"], D: ["qual"] };
+const LEVER_KEYS = { A: ["edu", "spedu", "cohab"], B: ["together"], C: [], D: ["qual"] };
 
 for (const [name, opts] of Object.entries(OPTIONS)) {
   const box = document.getElementById(name);
@@ -602,10 +602,13 @@ function levers(s, base10) {
     if (best && best.d > 0) items.push(best);
   }
   const h = HZ[s.mode][1];
+  // living together: every answer describes the day you moved in, so there is nothing left to change
+  for (const id of ["lev-h", "lev-intro", "levers"]) document.getElementById(id).hidden = s.mode === "C";
   const shown = items.filter(i => pct(base10 - i.d) !== pct(base10)).sort((a, b) => b.d - a.d).slice(0, 5);
   document.getElementById("lev-intro").textContent = shown.length
     ? `Right now, your chance of splitting up within ${h} years is ${pct(base10)}. If just one of your answers were different, it would drop to:`
-    : `Right now, your chance of splitting up within ${h} years is ${pct(base10)}. Changing any single answer you could still change would move it by less than one percentage point.`;
+    : items.length ? `Right now, your chance of splitting up within ${h} years is ${pct(base10)}. Changing any single answer you could still change would move it by less than one percentage point.`
+    : `Right now, your chance of splitting up within ${h} years is ${pct(base10)}. The answers you could still change are already the ones with the lowest odds.`;
   document.getElementById("levers").innerHTML = shown.map(i => `<li><span>${i.label}</span><span class="d">${pct(base10 - i.d)}</span></li>`).join("") +
     (shown.length ? `<li><span class="none">These are averages for couples who answered that way, not a promise that making the change would cause the drop. Background answers you can't change are left out.</span><span></span></li>` : "");
 }
@@ -634,6 +637,8 @@ function update() {
   { const who = s.sex === "m" ? "your partner" : "you", m = s.mode;
     document.getElementById("preg-l").textContent = m === "C" ? `Was ${who} pregnant when you moved in?` : m === "B" ? `Was ${who} pregnant at the wedding?` : `Will ${who} be pregnant at the wedding?`;
     if (who === "you") document.getElementById("preg-l").textContent = document.getElementById("preg-l").textContent.replace(/^Was you/, "Were you"); }
+  // the married model only measures spouse's schooling for couples living together
+  document.getElementById("sp-fs").hidden = !(s.mode === "A" || (s.mode === "B" && s.together !== "0"));
   document.getElementById("age-v").textContent = `${s.age}`;
   document.getElementById("ym-v").textContent = `${s.ym} yr`;
   document.getElementById("conflict-v").textContent = `${s.conflict}`;
@@ -669,7 +674,7 @@ function update() {
   // Median length: the year half of couples like this have split, interpolated to the nearest half-year.
   const since = from === "from now" ? "from now" : from === "of moving in" ? "from moving in" : "from the wedding";
   if (half > 0) {
-    const t = half - 1 + (0.5 - c[half - 1]) / (c[half] - c[half - 1]), n = Math.max(0.5, Math.round(t * 2) / 2);
+    const t = half - 1 + (0.5 - c[half - 1]) / (c[half] - c[half - 1]), n = Math.max(0.5, Math.ceil(t * 2 - 1e-9) / 2);
     const num = `${Math.floor(n) || ""}${n % 1 ? "½" : ""}`;
     document.getElementById("rlast").textContent = `${num} ${n > 1 ? "years" : "year"}`;
     document.getElementById("rlasts").textContent = `${since[0].toUpperCase() + since.slice(1)}. Half of couples like this split up sooner, half later.`;
@@ -678,8 +683,10 @@ function update() {
     document.getElementById("rlasts").textContent = `${pct(1 - c[span])} of couples like this are still together ${span} years ${since === "from now" ? "from now" : since.replace("from ", "after ")}, the longest the surveys follow.`;
   }
   document.getElementById("half").textContent = "";
-  const ratio = c[h2] / avg[h2];
-  const word = ratio > 1.1 ? "higher than" : ratio < 0.9 ? "lower than" : "close to";
+  const gap = Math.round(c[h2] * 100) - Math.round(avg[h2] * 100);
+  const gap1 = Math.round(c[h1] * 100) - Math.round(avg[h1] * 100);
+  // if the short-term odds point the other way, say so instead of a flat "higher"/"lower"
+  const word = gap > 2 ? (gap1 < -1 ? "lower at first, then higher than" : "higher than") : gap < -2 ? (gap1 > 1 ? "higher at first, then lower than" : "lower than") : "close to";
   let who = { D: "the average dating couple in the survey, together a median of 2½ years when first asked", C: s.cyrs > 0 ? `the average couple still living together (or married to each other) after ${s.cyrs} years` : "the average couple moving in together", now: "the average marriage today", A: "the average NLSY97 marriage", A60: "the average NLSY79 marriage", A2000: "the average survey couple married in the 2000s", Apre: "the average survey couple married before 2000", B: "the average early-married couple in NLSY97" }[key];
   if (long) who = `the average couple still married after ${s.ym} years`;
   document.getElementById("cmp").innerHTML = `That is <b>${word}</b> ${who}, where ${pct(avg[h1])} ${key === "now" ? "would be expected to split up" : "split up"} within ${yr(h1)} and ${pct(avg[h2])} within ${h2}.`;
