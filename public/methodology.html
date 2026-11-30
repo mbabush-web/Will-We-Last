@@ -202,21 +202,21 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-widt
         <h3>Dating</h3>
         <div class="big">48%<small>together after 3 years</small></div>
         <p class="what">For a typical dating couple, together about two years when first asked.</p>
-        <ul><li>How long you've been together</li><li>How the relationship feels</li><li>How you met, age, schooling</li></ul>
-        <div class="src">682 couples · HCMST 2009–2022</div>
+        <ul><li>How long you've been together</li><li>How the relationship feels</li><li>Your age, schooling, same-sex couple</li></ul>
+        <div class="src">5,871 couples, 682 of them dating when first asked · HCMST 2009–2022</div>
       </article>
       <article class="stage" style="--c: var(--cohab)">
         <h3>Living together</h3>
         <div class="big">50%<small>together after 5 years</small></div>
         <p class="what">Counted from move-in. Most of the couples who last that long have married each other by then.</p>
-        <ul><li>How long you've lived together</li><li>Earlier live-in partners</li><li>Children, schooling, age at move-in</li></ul>
+        <ul><li>How long you've lived together</li><li>Earlier live-in partners</li><li>Pregnancy, schooling, age at move-in</li></ul>
         <div class="src">11,382 couples · NLSY97, NSFG</div>
       </article>
       <article class="stage" style="--c: var(--married)">
         <h3>Married</h3>
         <div class="big">69%<small>married after 10 years</small></div>
         <p class="what">For a typical couple marrying today. Already married? Answer a few questions about the marriage now instead.</p>
-        <ul><li>Age at the wedding, schooling</li><li>Living together first, children</li><li>Closeness and conflict, if already married</li></ul>
+        <ul><li>Age at the wedding, schooling</li><li>Living together first, earlier partners</li><li>Conflict, if already married</li></ul>
         <div class="src">17,363 marriages · NLSY97, NLSY79, NSFG</div>
       </article>
     </div>
@@ -226,16 +226,16 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-widt
     <div class="section-head">
       <div class="eyebrow">What moves the odds</div>
       <h2>Some answers matter a lot. Most matter a little.</h2>
-      <p class="legend-note">Numbers are how much the yearly odds of a breakup change, compared with otherwise similar couples.</p>
+      <p class="legend-note">2× means about twice as likely to break up in a given year as a similar couple who answered differently. 0.6× means a bit over half as likely. 1× means no difference.</p>
     </div>
     <div class="drivers">
-      <div class="driver"><div class="x up">5.9×</div><p><b>A dating relationship that feels "fair or poor."</b> How the relationship feels is the strongest sign we found, compared with couples who call theirs excellent.</p></div>
+      <div class="driver"><div class="x up">6×</div><p><b>A dating relationship you'd call "fair or poor" rather than "excellent."</b> How the relationship feels was the strongest sign we found.</p></div>
       <div class="driver"><div class="x up">1.6×</div><p><b>Two or more earlier live-in partners</b> before moving in with this one.</p></div>
       <div class="driver"><div class="x up">1.6×</div><p><b>A spouse with children from another relationship.</b> It was the one new signal among dozens of extra questions we tested.</p></div>
       <div class="driver"><div class="x down">0.6×</div><p><b>A bachelor's degree</b> when moving in together, compared with a high school diploma.</p></div>
       <div class="driver"><div class="x down">0.76×</div><p><b>Marrying since 2010</b> compared with the 2000s, for couples of the same age and background. Divorce keeps falling.</p></div>
       <div class="driver"><div class="x flat">1.0×</div><p><b>A wife who earns more than her husband.</b> It made no difference once the husband's pay was known (PSID, 7,115 couples). A low-earning husband is the signal.</p></div>
-      <div class="driver"><div class="x flat">≈1×</div><p><b>Personality and test scores.</b> The Big Five, self-esteem and aptitude scores barely changed the predictions.</p></div>
+      <div class="driver"><div class="x flat">≈1×</div><p><b>Personality and test scores.</b> Personality tests, self-esteem and school test scores barely changed the predictions.</p></div>
       <div class="driver"><div class="x flat">≈1×</div><p><b>Income at the wedding.</b> Adding earnings didn't improve the wedding-day model, except that no earnings at all raised the odds a little.</p></div>
     </div>
   </section>
@@ -246,12 +246,12 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-widt
       <h2>Good at averages, modest at telling couples apart</h2>
       <div class="points">
         <p><b>The levels are right.</b> When the model says 30% of couples like you split up within five years, about 30% of those couples did. We checked this on people the model never saw.</p>
-        <p><b>Ranking is modest.</b> Given two couples, it picks the one that splits first about two times in three. Most of what ends a relationship isn't in a questionnaire, and that ceiling held in every survey we tried.</p>
+        <p><b>Telling couples apart is harder.</b> Given two couples, it picks the one that splits first about two times in three, better than a coin flip but far from certain. Most of what ends a relationship never shows up in a survey, and that limit held in every survey we tried.</p>
         <p><b>Dating is the roughest.</b> It rests on about 680 couples, so its high and low ends are less certain than the married model's.</p>
       </div>
     </div>
     <div class="dial" aria-label="Accuracy by stage">
-      <div class="eyebrow">Concordance on held-out couples (0.5 = coin flip, 1 = perfect)</div>
+      <div class="eyebrow">Given two couples, how often it correctly picks the one that splits first (0.5 = a coin flip, 1 = always right)</div>
       <div class="row"><span>Married, wedding day</span><span class="num">0.65</span><div class="bar"><i style="width:30%"></i></div></div>
       <div class="row"><span>Already married, with how it feels</span><span class="num">0.66</span><div class="bar"><i style="width:32%"></i></div></div>
       <div class="row"><span>Living together</span><span class="num">0.64</span><div class="bar"><i style="width:28%"></i></div></div>
@@ -264,12 +264,12 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-widt
     <div class="section-head">
       <div class="eyebrow">The full accuracy checks</div>
       <h2>Every model, tested on couples it never saw</h2>
-      <p>For readers who want the details: how close each model's odds came to what actually happened, and how well it told couples apart.</p>
+      <p>This part is for readers who want the statistics. You don't need it to use the calculator. It shows how close each model's odds came to what actually happened, and how well it told couples apart.</p>
     </div>
     <div class="card">
       <div class="notes">
         <div style="display:grid; gap:10px; min-width:0">
-          <p><b>Calibration.</b> When a model says 20%, about 20% of those couples split up. Each dot is a tenth of couples sorted by risk (a fifth for dating), using predictions from 5-fold cross-validation (the model never saw those people) and Kaplan–Meier for what happened.</p>
+          <p><b>Calibration.</b> When a model says 20%, about 20% of those couples split up. We sorted couples from lowest to highest predicted risk, split them into ten equal groups (five for dating), and compared each group's prediction with what really happened. Each dot is one group. Every prediction came from a version of the model that had never seen that couple. (Technically: 5-fold cross-validation, Kaplan–Meier observed rates.)</p>
           <div class="seg" id="calibk"></div>
           <svg id="calib" viewBox="0 0 360 240" width="100%" role="img" aria-label="Predicted versus observed risk"></svg>
           <div class="legend" id="calib-legend"><span style="--sw: var(--accent)">5 years</span><span style="--sw: var(--risk)">10 years</span></div>
@@ -277,16 +277,15 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-widt
         <div style="display:grid; gap:10px; min-width:0">
           <div class="tablewrap"><table id="mt"></table></div>
           <ul>
-            <li><b>Dating is the roughest estimate.</b> About 680 couples who were dating when first asked, in 2009 or 2017, so the ranking (concordance 0.64) is decent but the high and low ends are shakier than for marriages. About 6 in 10 had split up within five years. How the relationship felt at the start mattered most: "fair or poor" went with about five times the yearly odds of "excellent".</li>
+            <li><b>Dating is the roughest estimate.</b> About 680 couples who were dating when first asked, in 2009 or 2017, so the ranking (concordance 0.64) is decent but the high and low ends are shakier than for marriages. About 6 in 10 had split up within five years. How the relationship felt at the start mattered most: "fair or poor" went with about 6 times the yearly odds of "excellent".</li>
             <li><b>Living together splits sooner, then settles.</b> Of NLSY97 couples who moved in together, 22% split within a year and 53% within five; by five years, most of the couples still together had married each other. Earlier live-in partners raised the odds (1.6 times for two or more); a bachelor's degree lowered them. In the national NSFG survey, couples who moved in since 2010 split as often in the first year as 2000s couples but less often after that (0.79 times the yearly odds), so the model is lowered after the first year.</li>
             <li><b>It ranks couples modestly.</b> A concordance near 0.65 means the model gives the higher risk to the marriage that ended first about 65% of the time. Most of what ends a marriage isn't in these questions.</li>
             <li><b>Marrying now is the default for weddings.</b> Divorce keeps falling. In the national NSFG survey, 21.7% of women's first marriages from the 2010s ended within 10 years, against 30.7% for 2000s weddings and 40.0% for 1980s weddings. Comparing like with like, recent weddings have about three quarters the odds, so this setting lowers the NLSY97 model by that much for the share of its weddings that came before 2010.</li>
-            <li><b>Pick your generation.</b> Marriages of people born around 1960 broke up less often, and remarriages in that generation were barely riskier than first marriages. The NLSY97 model overstated their odds by 10 to 20 points, so the 1960 setting uses a model fit on NLSY79.</li>
-            <li><b>The 1960 setting only knows the background questions.</b> NLSY79 didn't ask about living together, religious services, earlier partners or the spouse in the same way, so those answers borrow the NLSY97 effects and are centered so they don't shift the average.</li>
+            <li><b>An older generation as a cross-check.</b> We also tested the wedding-day model on NLSY79, people born around 1960. Their marriages broke up less often than the model expected, so the era settings (Before 2000, 2000s, Now) are set from the national NSFG survey instead.</li>
             <li><b>Earnings did almost nothing, so we don't ask.</b> Adding earnings didn't improve the wedding-day model; only having no earnings at all raised the odds a little. A wife earning more than her husband looked riskier in NLSY97, but in 7,115 PSID couples it made no difference once his pay was known. A low-earning husband is the signal, not a high-earning wife.</li>
-            <li><b>Personality and test scores added nothing.</b> The Big Five, self-esteem, locus of control and aptitude scores barely moved the concordance. The one new signal was a spouse with children from another relationship, which went with about 1.6 times the odds.</li>
+            <li><b>Personality and test scores added nothing.</b> Personality tests, self-esteem, sense of control over your life and school test scores barely changed how well the model told couples apart. The one new signal was a spouse with children from another relationship, which went with about 1.6 times the odds.</li>
             <li><b>How the marriage feels says less than you'd think.</b> Closeness, care, conflict and commitment, asked early in the marriage, raised the concordance only from 0.65 to 0.66, and conflict alone carried all of that, so it is the only one we ask. Not living with your spouse was the strongest current sign.</li>
-            <li><b>Every question has to earn its place.</b> We refit each model leaving out one question at a time and dropped the ones that didn't help it rank couples: religious services, mother's schooling, children born before, earnings, age difference, and (depending on the stage) pregnancy, married before, met online and children at home. Accuracy stayed the same (table above), with about a third fewer questions. A question can still matter for the few people it applies to, such as having no earnings at all, so a dropped question means a small effect on average, not none.</li>
+            <li><b>Every question has to earn its place.</b> We tried removing each question in turn. If the model was just as accurate without it, we dropped it: religious services, mother's schooling, children born before, earnings, age difference, and (depending on the stage) pregnancy, married before, met online and children at home. Accuracy stayed the same (table above), with about a third fewer questions. A question can still matter for the few people it applies to, such as having no earnings at all, so a dropped question means a small effect on average, not none.</li>
             <li><b>"Divorce" includes legal separation</b> in NLSY97, dated to when it began. NLSY79 dates the end of the marriage as reported.</li>
           </ul>
         </div>
@@ -305,7 +304,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-widt
         <thead><tr><th>Survey</th><th>Who</th><th>Used for</th><th>Size</th></tr></thead>
         <tbody>
           <tr><td><b>NLSY97</b><div class="sub">National Longitudinal Survey of Youth 1997</div></td><td>Born 1980–84, interviewed 1997–2023</td><td>Wedding-day and already-married models; living together</td><td class="n">6,374 marriages<br>11,382 live-ins</td></tr>
-          <tr><td><b>NLSY79</b><div class="sub">National Longitudinal Survey of Youth 1979</div></td><td>Born 1957–64, interviewed 1979–2022</td><td>The "married in the 1980s" setting and a cross-check</td><td class="n">10,989 marriages</td></tr>
+          <tr><td><b>NLSY79</b><div class="sub">National Longitudinal Survey of Youth 1979</div></td><td>Born 1957–64, interviewed 1979–2022</td><td>Cross-check on an older generation</td><td class="n">10,989 marriages</td></tr>
           <tr><td><b>NSFG</b><div class="sub">National Survey of Family Growth</div></td><td>Adults 15–49, 2002–2023</td><td>Bringing marriage and live-in levels up to date</td><td class="n">34,740 first marriages<br>39,278 first live-ins</td></tr>
           <tr><td><b>HCMST</b><div class="sub">How Couples Meet and Stay Together, Stanford</div></td><td>Adults with a partner in 2009 or 2017</td><td>Dating couples</td><td class="n">5,871 couples</td></tr>
           <tr><td><b>PSID</b><div class="sub">Panel Study of Income Dynamics</div></td><td>US families, 1985–2023</td><td>Checking earnings and "wife earns more"</td><td class="n">7,115 couples</td></tr>
