@@ -238,6 +238,7 @@ header .eyebrow, header .lede, header .hint { color: var(--ink); }
       <fieldset data-show="A">
         <legend>Marrying when?</legend>
         <p class="hint">Engaged or planning to marry: this is the chance of divorce counted from the wedding, assuming it goes ahead. It doesn't cover calling off the engagement. Pick an earlier era to see how couples who married then fared.</p>
+        <p class="hint"><strong>Already married?</strong> <a href="#" id="to-married">Use the Married tab</a>, which asks how long you've been married and counts from today.</p>
         <div class="q"><div class="seg" id="gen"></div>
           <p class="hint" id="gen-hint"></p></div>
       </fieldset>
@@ -726,6 +727,7 @@ document.getElementById("f").addEventListener("input", update);
 document.getElementById("f").addEventListener("submit", e => e.preventDefault());
 for (const b of document.querySelectorAll(".modes button[data-mode]")) b.addEventListener("click", () => setMode(b.dataset.mode));
 for (const b of document.querySelectorAll(".modes button[data-stage]")) b.addEventListener("click", () => setMode(b.dataset.stage));
+document.getElementById("to-married").addEventListener("click", e => { e.preventDefault(); setMode("B"); document.querySelector(".modes button[data-stage=\"B\"]").scrollIntoView({block: "center", behavior: "smooth"}); });
 // Share: only the result text and the site link, never the answers.
 function shareText() {
   const k = id => document.getElementById(id).textContent.toLowerCase().replace(/^split up /, "");
